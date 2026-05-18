@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Asul:wght@400;700&display=swap');
+
+@theme inline {
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Asul", serif;
+  --font-heading: "Asul", serif;
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Sophisticated Accents */
+  --color-gold: #C5A059;
+  --color-gold-dark: #A6803F;
+  --color-gold-light: #E2D1A8;
+}
+
+:root {
+  --background: #FDFBFF;
+  --foreground: #2D1A3D;
+  --card: #FDFBFF;
+  --card-foreground: #2D1A3D;
+  --popover: #FDFBFF;
+  --popover-foreground: #2D1A3D;
+  --primary: #9F84D6;
+  --primary-foreground: #FDFBFF;
+  --secondary: #E2D3FF;
+  --secondary-foreground: #2D1A3D;
+  --muted: #F4EFFF;
+  --muted-foreground: #6B5D80;
+  --accent: #E2D3FF;
+  --accent-foreground: #1A1225;
+  --destructive: #EF4444;
+  --border: #EBE4F5;
+  --input: #EBE4F5;
+  --ring: #9F84D6;
+  --chart-1: #9F84D6;
+  --chart-2: #1A1225;
+  --chart-3: #8C7BA6;
+  --chart-4: #6B5D80;
+  --chart-5: #D0C3E6;
+  --radius: 0.85rem;
+  --sidebar: #FDFBFF;
+  --sidebar-foreground: #2D1A3D;
+  --sidebar-primary: #9F84D6;
+  --sidebar-primary-foreground: #FDFBFF;
+  --sidebar-accent: #E2D3FF;
+  --sidebar-accent-foreground: #2D1A3D;
+  --sidebar-border: #EBE4F5;
+  --sidebar-ring: #D0C3E6;
+}
+
+.dark {
+  --background: #120E1A;
+  --foreground: #E2D3FF;
+  --card: #120E1A;
+  --card-foreground: #E2D3FF;
+  --popover: #120E1A;
+  --popover-foreground: #E2D3FF;
+  --primary: #E2D3FF;
+  --primary-foreground: #120E1A;
+  --secondary: #1C1629;
+  --secondary-foreground: #E2D3FF;
+  --muted: #1C1629;
+  --muted-foreground: #8B7BA6;
+  --accent: #E2D3FF;
+  --accent-foreground: #120E1A;
+  --destructive: #7F1D1D;
+  --border: #1C1629;
+  --input: #1C1629;
+  --ring: #8B7BA6;
+  --sidebar: #0F0B15;
+  --sidebar-foreground: #8B7BA6;
+  --sidebar-primary: #E2D3FF;
+  --sidebar-primary-foreground: #120E1A;
+  --sidebar-accent: #1C1629;
+  --sidebar-accent-foreground: #E2D3FF;
+  --sidebar-border: #1C1629;
+  --sidebar-ring: #261F36;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
+  }
+}
+
+/* Custom scrollbar hiding utility */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth animations */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-opacity {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: rgba(255, 255, 255, 0.1);
+  animation: pulse-opacity 2s ease-in-out infinite;
+}

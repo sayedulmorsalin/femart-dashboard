@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Premium Warm Palette ─── */
+  --color-cream: #FAF7F2;
+  --color-cream-dark: #F0EBE3;
+  --color-ivory: #FFFDF8;
+  --color-charcoal: #1A1A2E;
+  --color-charcoal-light: #2D2D44;
+  --color-rose: #C08B7B;
+  --color-rose-light: #D4A99A;
+  --color-rose-dark: #A67466;
+  --color-gold: #C9A96E;
+  --color-gold-light: #E0C994;
+  --color-gold-dark: #B08D4F;
+  --color-blush: #F4E4DC;
+  --color-sage: #8BA888;
+  --color-slate: #6B7280;
+  --color-mist: #E8E4DF;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Full-page scroll snap container */
+  .snap-container {
+    height: 100vh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .snap-section {
+    min-height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Mobile: remove forced height for content-heavy sections */
+  @media (max-width: 767px) {
+    .snap-section {
+      min-height: 100vh;
+      height: auto;
+    }
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .glass-warm {
+    background: rgba(250, 247, 242, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(192, 139, 123, 0.15);
+  }
+
+  /* Premium gradients */
+  .gradient-rose {
+    background: linear-gradient(135deg, #C08B7B 0%, #D4A99A 50%, #C9A96E 100%);
+  }
+
+  .gradient-warm {
+    background: linear-gradient(135deg, #FAF7F2 0%, #F4E4DC 50%, #E0C994 100%);
+  }
+
+  .gradient-charcoal {
+    background: linear-gradient(135deg, #1A1A2E 0%, #2D2D44 60%, #3D3D5C 100%);
+  }
+
+  .text-gradient-rose {
+    background: linear-gradient(135deg, #C08B7B 0%, #C9A96E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #C9A96E 0%, #E0C994 50%, #C08B7B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Elegant shadows */
+  .shadow-rose {
+    box-shadow: 0 20px 60px -15px rgba(192, 139, 123, 0.3);
+  }
+
+  .shadow-gold {
+    box-shadow: 0 20px 60px -15px rgba(201, 169, 110, 0.3);
+  }
+
+  .shadow-elegant {
+    box-shadow: 0 4px 30px rgba(26, 26, 46, 0.08);
+  }
+
+  .shadow-lifted {
+    box-shadow: 0 30px 80px -20px rgba(26, 26, 46, 0.12),
+                0 0 1px rgba(26, 26, 46, 0.08);
+  }
+
+  /* Scrollbar hiding */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Premium divider */
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold-light), transparent);
+  }
+}
